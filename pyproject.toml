@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wsidrift"
-version = "0.1.2"
+version = "0.3.0"
 description = "Label-free validity monitor for computational pathology pipelines"
 readme = "README.md"
-license = "MIT"
+license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{name = "Abhishek Thakur", email = "a.thakur5690@gmail.com"}]
+authors = [{name = "Abhishek Thakur", email = "a.thakur949@outlook.com"}]
 requires-python = ">=3.10"
 keywords = [
     "digital-pathology", "drift-detection", "model-monitoring",
@@ -34,6 +34,7 @@ Changelog = "https://github.com/athakur569/wsidrift/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 torch = ["torch>=2.0.0"]  # only for Tier2Monitor.from_encoder
+ladder = ["opencv-python-headless>=4.9", "scikit-image>=0.22"]  # only for wsidrift.ladder (the damage ladder)
 test = ["pytest>=7"]
 
 [project.scripts]
@@ -41,3 +42,6 @@ wsidrift = "wsidrift.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+wsidrift = ["evidence/*.json"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monitoring dashboard — print Tier 1+2 validity results for a deployment batch.
+"""Monitoring dashboard: print Tier 1+2 validity results for a deployment batch.
 
 Usage:
     python scripts/monitor_dashboard.py \\
@@ -20,10 +20,10 @@ import numpy as np
 from wsidrift.monitor.pipeline import MonitorPipeline
 
 _ACTION_MAP = {
-    (False, False): "PASS — no shift detected at this false-alarm rate",
-    (True, False): "CAUTION — input shift detected; watch Tier 2 on the next batch",
-    (False, True): "CAUTION — model-response shift without input shift; investigate",
-    (True, True): "FLAG — both tiers shifted; revalidation recommended",
+    (False, False): "PASS: no shift detected at this false-alarm rate",
+    (True, False): "CAUTION: input shift detected; watch Tier 2 on the next batch",
+    (False, True): "CAUTION: model-response shift without input shift; investigate",
+    (True, True): "FLAG: both tiers shifted; revalidation recommended",
 }
 
 
@@ -45,17 +45,17 @@ def main() -> None:
     r1, r2 = result.tier1, result.tier2
 
     print("\n" + "=" * 64)
-    print("  wsidrift — Validity Monitor Dashboard (pre-alpha)")
+    print("  wsidrift: Validity Monitor Dashboard (pre-alpha)")
     print("=" * 64)
     print(f"  Reference batch  : {len(ref)}    Deployment batch : {len(dep)}    alpha : {args.alpha}")
     print("-" * 64)
-    print("  TIER 1 — Input Divergence (permutation test)")
+    print("  TIER 1: Input Divergence (permutation test)")
     print(f"    MMD²           : {r1.mmd:.4f}   p = {r1.p_mmd:.3f}")
     print(f"    Wasserstein    : {r1.wasserstein:.4f}   p = {r1.p_wass:.3f}")
     print(f"    Tier 1 flagged : {r1.flagged}")
     print("-" * 64)
-    print("  TIER 2 — Model Response (calibrated thresholds)")
-    low = "" if r2.threshold_maha_low is None else f"{r2.threshold_maha_low:.4f} – "
+    print("  TIER 2: Model Response (calibrated thresholds)")
+    low = "" if r2.threshold_maha_low is None else f"{r2.threshold_maha_low:.4f} to "
     print(f"    Mahalanobis    : {r2.mahalanobis_mean:.4f}   flags outside {low}{r2.threshold_maha:.4f}")
     if r2.energy_mean is not None:
         print(f"    Energy score   : {r2.energy_mean:.4f}   threshold {r2.threshold_energy:.4f}")

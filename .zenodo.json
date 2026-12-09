@@ -1,0 +1,38 @@
+{
+  "upload_type": "software",
+  "title": "wsidrift: a label-free validity monitor for computational pathology pipelines",
+  "version": "0.3.0",
+  "description": "<p>A label-free, model-agnostic validity monitor for deployed computational pathology pipelines. It compares a batch of deployment data with a validated reference batch and flags when the batch has shifted. Its monitors read input features, embeddings or the deployed model's output probabilities, never labels. An experimental route sets an alarm line once from a laboratory's labelled verification slides.</p><p>wsidrift has not been validated against, and does not currently meet, any CLIA requirement; whether it could support a laboratory's CLIA obligations is untested.</p><p>Pre-alpha. Don't use it for clinical decisions.</p>",
+  "creators": [
+    {
+      "name": "Thakur, Abhishek",
+      "affiliation": "Harrisburg University of Science and Technology",
+      "orcid": "0000-0003-3978-1302"
+    }
+  ],
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "digital pathology",
+    "dataset shift",
+    "monitoring",
+    "CLIA",
+    "drift detection",
+    "whole-slide imaging"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2612.08458",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://pypi.org/project/wsidrift/0.3.0/",
+      "relation": "isVariantFormOf",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Developed with AI coding assistance (Claude, Anthropic). The author directed the work and takes responsibility for the software."
+}

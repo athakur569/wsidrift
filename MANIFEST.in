@@ -1,0 +1,2 @@
+include CHANGELOG.md CITATION.cff .zenodo.json
+recursive-include tests/data *.json

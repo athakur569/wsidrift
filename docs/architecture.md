@@ -4,13 +4,15 @@
 
 wsidrift is a label-free, model-agnostic validity monitor for deployed computational
 pathology pipelines. It sits between image ingestion and the downstream diagnostic model,
-certifying whether the current batch of slides is within the validated operating envelope.
+flagging when the current batch of slides may lie outside the reference it was validated on.
 
-> **Status (pre-alpha, 0.1.2):** the Tier 1 and Tier 2 monitors and the conjunction rule are
+> **Status (pre-alpha, 0.3.0):** the Tier 1 and Tier 2 monitors and the conjunction rule are
 > implemented and tested on synthetic data; Tier 1 has also been checked on real WSI tiles with no shift;
-> with slide groups it stayed within its nominal false-alarm rate.
+> with slide groups it stayed within its nominal false-alarm rate. 0.3.0 adds slide-level monitors of the
+> deployed model's outputs, the laboratory check, label-free fixes and, as an experiment, alarm lines a
+> laboratory sets and qualifies on its own slides (see the README for what each has and has not been tested on).
 > Detection of real, harmful shifts has not yet been demonstrated.
-> The divergence–ΔG relationship is not implemented. Model training (E1–E9) lives in the
+> The divergence-ΔG relationship is not implemented. Model training (E1 to E9) lives in the
 > [stainrob-benchmark](https://github.com/athakur569/stainrob-benchmark) research repository, not in this package.
 
 ## Module Map
@@ -18,8 +20,8 @@ certifying whether the current batch of slides is within the validated operating
 ```
 wsidrift/
 ├── monitor/          # Core validity signal
-│   ├── divergence.py     Tier 1 — MMD² + Wasserstein
-│   ├── embedding.py      Tier 2 — Mahalanobis + energy score
+│   ├── divergence.py     Tier 1: MMD² + Wasserstein
+│   ├── embedding.py      Tier 2: Mahalanobis + energy score
 │   ├── validity_score.py Conjunction rule → validity flag
 │   └── pipeline.py       Unified entry point
 ├── norm/             # Stain normalization (E2, E3, E9)
@@ -28,19 +30,34 @@ wsidrift/
 ├── eval/             # Evaluation
 │   ├── delta_gap.py      ΔG multi-seed computation
 │   └── stats.py          Paired t-test, Wilcoxon, Bonferroni
-└── cli.py            # wsidrift score CLI
+├── output.py         # S3: has the distribution of the model's probabilities moved?
+├── performance.py    # S4: label-free accuracy, sensitivity and specificity estimates
+├── sequential.py     # S5, S5b: CUSUM and flagged-slide-rate monitors for a stream
+├── conformal.py      # S6: conformal prediction sets and exchangeability martingales
+├── slide_flags.py    # S7: per-slide conformal flags
+├── shadow.py         # S9: disagreement with a shadow model (after Detectron)
+├── clusters.py       # Exact cluster permutation test and cluster bootstrap
+├── describe.py       # Nearest kind of simulated damage (a suggestion, not a finding)
+├── prescribe.py      # Label-free fixes: cut-off reset, prevalence, re-standardisation
+├── report.py         # wsidrift check: one page of detect, describe, prescribe
+├── defaults.py       # The default monitor and its versioned evidence table (evidence/default_monitor.json)
+├── alarm.py          # Alarm lines a laboratory sets, and local qualification (experimental)
+├── ladder.py         # The damage ladder used to qualify a line
+├── guards.py         # Refuses NaN, infinite and out-of-range input, naming the slides
+├── _exact.py         # Compares a drop, rate or interval end with its bound exactly
+└── cli.py            # wsidrift score and wsidrift check
 ```
 
 ## The Tiered Monitor
 
-### Tier 1 — Input Divergence
+### Tier 1: Input Divergence
 Covariate-shift detection in feature space. Requires no model access.
 - **MMD²** (Maximum Mean Discrepancy, RBF kernel, median bandwidth; unbiased estimator)
 - **Wasserstein-1** (per-feature marginal, exact for unequal batch sizes, averaged)
 - **Flag:** permutation two-sample test on both statistics at false-alarm rate α,
   split α/2 per statistic (Bonferroni). Fixed thresholds are available as an override.
 
-### Tier 2 — Model Response
+### Tier 2: Model Response
 Detects when the encoder's internal representation of deployment data departs
 from reference behavior. Requires encoder embeddings and optionally logits.
 - **Mahalanobis distance** (precision matrix estimated from reference; diagonal when n ≤ d+1)
@@ -67,10 +84,10 @@ false-alarm rate, at the cost of missing shifts that only one tier detects.
 | Development | ΔG (observed outcome) | Yes |
 | Deployment | Predicted ΔG (Tier 1 + Tier 2) | No |
 
-The divergence–ΔG relationship is to be learned during development on TCGA/CAMELYON17
+The divergence-ΔG relationship is to be learned during development on TCGA/CAMELYON17
 (not yet implemented). At deployment, only the label-free half runs.
 
-## E1–E9 Ablation
+## E1-E9 Ablation
 
 The nine stain-handling conditions are trained and evaluated in the
 [stainrob-benchmark](https://github.com/athakur569/stainrob-benchmark) research repository. wsidrift provides the label-free monitor those runs are scored with.

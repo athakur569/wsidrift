@@ -38,7 +38,7 @@ def main() -> None:
                     fa += Tier2Monitor(alpha=alpha, allow_small_reference=True).fit(Xr, groups=gr).score(
                         Xd, groups=gd).flagged
                 rates.append(f"{k}: {fa / REPS:.0%}")
-            print(f"{dim} dimensions, alpha {alpha}: false alarms by reference slides — " + ", ".join(rates), flush=True)
+            print(f"{dim} dimensions, alpha {alpha}: false alarms by reference slides: " + ", ".join(rates), flush=True)
 
 
 if __name__ == "__main__":

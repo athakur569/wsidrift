@@ -1,4 +1,4 @@
-"""Composed validity score — conjunction rule across Tier 1 and Tier 2.
+"""Composed validity score: conjunction rule across Tier 1 and Tier 2.
 
 Flags "likely invalid" only when BOTH tiers signal shift. The conjunction
 can only remove alarms: it lowers the false-alarm rate at the cost of missing
@@ -9,8 +9,8 @@ Development-time relationship:
   ΔG = in-domain AUC − cross-domain AUC   [requires labels, computed once]
   Divergence + Tier 2 predict ΔG at deployment [label-free, always available]
 
-At deployment report "predicted ΔG" not "ΔG" — this is an empirically validated
-predictive relationship, not a mathematical identity.
+At deployment report "predicted ΔG" not "ΔG": this is a predictive relationship, to be estimated
+(not yet implemented), not a mathematical identity.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ class ValidityMonitor:
         tier1: Fitted Tier1Monitor.
         tier2: Fitted Tier2Monitor (optional; if absent, Tier 1 alone decides).
         require_both: If True (default), flag only when BOTH tiers signal shift.
-                      If False, OR logic — flag if either tier flags.
+                      If False, OR logic: flag if either tier flags.
     """
 
     def __init__(

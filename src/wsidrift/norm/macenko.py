@@ -9,7 +9,7 @@ def _check_image(image: np.ndarray) -> None:
     if image.ndim != 3 or image.shape[-1] != 3:
         raise ValueError(f"Macenko: expected an (H, W, 3) RGB image, got shape {image.shape}")
     if np.issubdtype(image.dtype, np.floating) and image.size and image.max() <= 1.0:
-        raise ValueError("Macenko: values are 0–1 floats; pass 0–255 intensities (e.g. uint8)")
+        raise ValueError("Macenko: values are floats from 0 to 1; pass intensities from 0 to 255 (e.g. uint8)")
 
 
 class MacenkoNormalizer:

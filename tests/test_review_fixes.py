@@ -96,7 +96,7 @@ class TestMacenkoInput:
             MacenkoNormalizer().fit(np.full((16, 16, 3), 255, np.uint8))
 
     def test_unit_float_image(self):
-        with pytest.raises(ValueError, match="0–1 floats"):
+        with pytest.raises(ValueError, match="floats from 0 to 1"):
             MacenkoNormalizer().fit(np.random.default_rng(0).random((16, 16, 3)))
 
 

@@ -1,0 +1,68 @@
+{
+    "table": "default_monitor",
+    "version": 1,
+    "default": {
+        "monitor": "S3",
+        "line": "nominal",
+        "alpha": 0.05,
+        "means": "The output monitor (wsidrift.output.OutputMonitor) at its permutation tests' nominal level: an overall false-alarm rate of 0.05 under no change, split over its two tests, each flagging at p < 0.025."
+    },
+    "rule": "The default is the option the current evidence favours (one evaluable study). It changes only when a sealed result supports the change, and each change gets a new table version. A laboratory that chooses its own monitors does not use it.",
+    "evidence": [
+        {
+            "study": "TCGA-BRCA oestrogen-receptor status (ER), Virchow encoder arm",
+            "monitor": "S3",
+            "status": "unpublished",
+            "evaluable": true,
+            "damage": "synthetic damage applied to real TCGA slides: 17 doses of 6 kinds, each batch classed harmful or harmless by the model's own loss of accuracy on the same slides undamaged",
+            "settings": {
+                "alpha": 0.05,
+                "batch_cases": 47,
+                "batch_slides_about": 50,
+                "baseline_cases": [
+                    106,
+                    123
+                ],
+                "permutations": 199,
+                "note": "The rates hold for these settings: S3 at alpha 0.05 (each of its two tests at p < 0.025), on batches of 47 cases (about 50 slides) against a baseline of 106 to 123 cases, with 199 permutations per test. Other settings give other rates.",
+                "source": "the study's design (stainrob-benchmark commit e5ea567603251bb28a2ec732f187cc45a0bca7af, its design files pinned there by SHA-256) and its monitor driver (stainrob-benchmark commit 746be691a0a87937f78b211cf9934571e32759d8)"
+            },
+            "batches": {
+                "harmful": 18520,
+                "harmless": 9480
+            },
+            "detection_harmful": 0.572732181425486,
+            "false_alarm_harmless": 0.029535864978902954,
+            "exact_comparison": {
+                "note": "The sealed numbers above compared each drop with its harm bound in floating point. Compared exactly (a drop equal to its bound counts as on it), 220 more batches are harmless and the false-alarm rate is 0.029484536082474228 (2.9%); detection is unchanged.",
+                "batches": {
+                    "harmful": 18520,
+                    "harmless": 9700
+                },
+                "detection_harmful": 0.572732181425486,
+                "false_alarm_harmless": 0.029484536082474228,
+                "readings_sha256": "59a96270d30b892da465eca841a289f77c09040bce71b6ec1ffe2710fbb57806"
+            },
+            "source": {
+                "readings_sha256": "c4196f414fbbb61ef60c94096028b2c037b74fc27d6d081c2cf29e458236c315",
+                "hash_recorded_in": "stainrob-benchmark commit 673c139c3bad2686e8f88189cafe67b49439de19",
+                "analysis_code": "stainrob-benchmark commit 746be691a0a87937f78b211cf9934571e32759d8",
+                "plan": "stainrob-benchmark commit e5ea567603251bb28a2ec732f187cc45a0bca7af",
+                "wsidrift": "77be0549fb7b0ecb8ce09c7d901f5683873bbb4d"
+            }
+        },
+        {
+            "study": "TCGA-BRCA oestrogen-receptor status (ER), ResNet-50 encoder arm",
+            "monitor": "S3",
+            "status": "unpublished",
+            "evaluable": false,
+            "reason": "Not evaluable: only 2 of the doses were mostly harmless to this model, and the plan needs 3 before the monitors' rates are graded.",
+            "source": {
+                "readings_sha256": "62dd039bf501dec499e5df30d1dd682834f8dd54b2a2527ba6375335e5d4475d",
+                "hash_recorded_in": "stainrob-benchmark commit 939948824b76f4c4212c887b2736c85412ced38c",
+                "plan": "stainrob-benchmark commit e5ea567603251bb28a2ec732f187cc45a0bca7af",
+                "wsidrift": "77be0549fb7b0ecb8ce09c7d901f5683873bbb4d"
+            }
+        }
+    ]
+}

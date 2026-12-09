@@ -1,4 +1,4 @@
-"""Tier 2 — model-response monitor (Mahalanobis distance + energy score).
+"""Tier 2: model-response monitor (Mahalanobis distance + energy score).
 
 One step closer to correctness than Tier 1: measures drift in the encoder's
 internal representation, not just the raw input distribution.
@@ -112,10 +112,10 @@ class Tier2Monitor:
         allow_small_reference: Calibrate on a reference too small to calibrate on, anyway: fewer than
                           40 samples, or, with ``groups``, fewer than 12 clusters. Below 40 samples the
                           reference distances are in-sample and the false-alarm rate is far above
-                          ``alpha`` (50–100% at alpha = 0.05; experiments/tier2_reference_size.py).
+                          ``alpha`` (50 to 100% at alpha = 0.05; experiments/tier2_reference_size.py).
                           With fewer than 12 clusters, the half-models and the cluster bootstrap rest
                           on a few slides; with strong slide effects the rate reached 81% at a nominal
-                          5%, and 11–34% with 4 to 10 slides (experiments/tier2_reference_clusters.py).
+                          5%, and 11 to 34% with 4 to 10 slides (experiments/tier2_reference_clusters.py).
                           Off by default: ``fit`` raises instead. Not needed with a fixed
                           ``maha_threshold``.
     """
@@ -179,7 +179,7 @@ class Tier2Monitor:
                 a, b = perm[: n // 2], perm[n // 2 :]
             else:
                 # Split by cluster, so each reference distance is measured on clusters (slides)
-                # the half-model has never seen — as deployment slides will be.
+                # the half-model has never seen, as deployment slides will be.
                 uniq = rng.permutation(np.unique(self._ref_groups))
                 first = np.isin(self._ref_groups, uniq[: len(uniq) // 2])
                 a, b = np.flatnonzero(first), np.flatnonzero(~first)

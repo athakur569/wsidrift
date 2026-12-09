@@ -53,7 +53,7 @@ class DeltaGap:
 
     def compute(self) -> DeltaGapResult:
         if not self._in_auc:
-            raise ValueError("No seeds added — call add_seed() first.")
+            raise ValueError("No seeds added; call add_seed() first.")
         dg = [i - c for i, c in zip(self._in_auc, self._cross_auc)]
         # Sample SD (ddof=1) across seeds; undefined (NaN) for a single seed.
         sd = lambda v: float(np.std(v, ddof=1)) if len(v) > 1 else float("nan")  # noqa: E731

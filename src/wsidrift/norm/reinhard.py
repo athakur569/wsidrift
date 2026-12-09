@@ -9,7 +9,7 @@ class ReinhardNormalizer:
     """Transfer stain appearance by matching Lab channel statistics to a reference.
 
     Args:
-        None — fit() sets reference statistics.
+        None: fit() sets reference statistics.
     """
 
     def __init__(self) -> None:

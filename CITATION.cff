@@ -1,16 +1,33 @@
 cff-version: 1.2.0
-message: "If you use wsidrift, please cite the version you used. If you use the main branch after a release, cite its commit hash as well. The commit for each release is in the README."
+message: "If you use wsidrift, please cite the paper below and the version of wsidrift you used. If you use the main branch after a release, cite its commit hash as well. The commit for each release is in the README."
 title: "wsidrift: a label-free validity monitor for computational pathology pipelines"
 type: software
 authors:
   - family-names: Thakur
     given-names: Abhishek
-version: 0.1.2
-date-released: 2026-11-08
-license: MIT
+    affiliation: "Harrisburg University of Science and Technology"
+    orcid: "https://orcid.org/0000-0003-3978-1302"
+version: 0.3.0
+date-released: 2026-12-09
+license: Apache-2.0
 repository-code: "https://github.com/athakur569/wsidrift"
+repository-artifact: "https://pypi.org/project/wsidrift/"
 keywords:
   - digital pathology
+  - dataset shift
+  - monitoring
+  - CLIA
   - drift detection
-  - model monitoring
   - whole-slide imaging
+preferred-citation:
+  type: article
+  title: "Stain and shift monitoring in digital pathology AI: can a monitor tell when changes harm diagnostic accuracy? A pre-registered five-hospital study"
+  authors:
+    - family-names: Thakur
+      given-names: Abhishek
+      affiliation: "Harrisburg University of Science and Technology"
+      orcid: "https://orcid.org/0000-0003-3978-1302"
+  year: 2026
+  journal: "arXiv preprint"
+  doi: "10.48550/arXiv.2612.08458"
+  url: "https://arxiv.org/abs/2612.08458"

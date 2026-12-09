@@ -1,4 +1,4 @@
-"""Tier 1 — input divergence monitor (MMD + Wasserstein).
+"""Tier 1: input divergence monitor (MMD + Wasserstein).
 
 Label-free. Detects covariate shift in stain/feature distributions between
 a validated reference batch and a deployment batch.
@@ -96,6 +96,7 @@ class Tier1Result:
     p_mmd: float | None = None
     p_wass: float | None = None
     alpha: float | None = None
+    n_slides: int | None = None          # the batch's size (rows scored), so a line set at one size refuses another
 
     @property
     def mmd(self) -> float:
@@ -199,7 +200,7 @@ class Tier1Monitor:
 
         if self.fixed_thresholds:
             flagged = mmd2 > self.mmd_threshold or wass > self.wass_threshold
-            return Tier1Result(mmd2, wass, flagged, self.mmd_threshold, self.wass_threshold)
+            return Tier1Result(mmd2, wass, flagged, self.mmd_threshold, self.wass_threshold, n_slides=m)
 
         # The smallest p-value a permutation test can give is 1/(n_permutations+1). If that is not
         # below alpha/2, the monitor can never flag, whatever the data: refuse rather than stay silent.
@@ -254,7 +255,8 @@ class Tier1Monitor:
         p_mmd = (1 + exceed_mmd) / (1 + self.n_permutations)
         p_wass = (1 + exceed_wass) / (1 + self.n_permutations)
         flagged = p_mmd < self.alpha / 2 or p_wass < self.alpha / 2
-        return Tier1Result(mmd2, wass, flagged, None, None, p_mmd=p_mmd, p_wass=p_wass, alpha=self.alpha)
+        return Tier1Result(mmd2, wass, flagged, None, None, p_mmd=p_mmd, p_wass=p_wass, alpha=self.alpha,
+                           n_slides=m)
 
     def save(self, path: str | Path) -> None:
         """Save settings and the fitted reference to a .npz file; ``load`` restores a monitor that scores identically."""
